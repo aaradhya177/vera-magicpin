@@ -209,7 +209,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8080
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aaradhya177/vera-magicpin)
 
-The Render button creates the Docker web service from `render.yaml`, requests secret values during setup, attaches a 1 GB persistent disk at `/app/data`, and configures `/v1/healthz` as the deployment health check. The Blueprint uses Render's paid Starter plan because persistent disks are not available to free web services.
+The Render button creates a free Docker web service and a free Render PostgreSQL database from `render.yaml`, requests secret values during setup, and configures `/v1/healthz` as the deployment health check. Render's free web service sleeps after inactivity, and its free PostgreSQL database expires after 30 days, so this configuration is intended for challenge evaluation and demonstrations rather than permanent production use.
 
 Start Docker Desktop or another Docker daemon, then run:
 
@@ -309,7 +309,7 @@ Never run `docker compose down -v` in production because `-v` deletes the named 
 
 | Variable | Default | Description |
 |---|---|---|
-| `DATABASE_URL` | `sqlite:///./data/vera.db` | SQLAlchemy connection URL |
+| `DATABASE_URL` | `sqlite:///./data/vera.db` | SQLite or PostgreSQL SQLAlchemy connection URL |
 | `GEMINI_API_KEY` | Empty | Gemini key; fallback remains available without it |
 | `GEMINI_MODEL` | `gemini-2.5-flash` | Composition and classification model |
 | `GEMINI_TIMEOUT_SECONDS` | `6` | Model budget before fallback |

@@ -1,19 +1,24 @@
+databases:
+  - name: vera-postgres
+    plan: free
+    region: singapore
+    databaseName: vera
+    user: vera
+
 services:
   - type: web
     name: vera-magicpin
     runtime: docker
-    plan: starter
+    plan: free
     region: singapore
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /v1/healthz
-    disk:
-      name: vera-data
-      mountPath: /app/data
-      sizeGB: 1
     envVars:
       - key: DATABASE_URL
-        value: sqlite:////app/data/vera.db
+        fromDatabase:
+          name: vera-postgres
+          property: connectionString
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
