@@ -1,0 +1,2 @@
+"""Vera merchant assistant application."""
+

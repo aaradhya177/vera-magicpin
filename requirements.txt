@@ -1,0 +1,11 @@
+fastapi==0.137.0
+uvicorn[standard]==0.41.0
+sqlalchemy==2.0.48
+alembic==1.16.5
+pydantic==2.11.7
+pydantic-settings==2.10.1
+google-genai==1.55.0
+itsdangerous==2.2.0
+python-multipart==0.0.20
+httpx==0.28.1
+pytest==8.4.2

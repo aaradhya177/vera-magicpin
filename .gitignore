@@ -1,0 +1,12 @@
+.env
+.pytest_cache/
+__pycache__/
+*.py[cod]
+data/
+expanded/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+playwright-report/
+test-results/
+*.zip
