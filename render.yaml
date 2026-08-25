@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: vera-magicpin
+    runtime: docker
+    plan: starter
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /v1/healthz
+    maxShutdownDelaySeconds: 30
+    disk:
+      name: vera-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////app/data/vera.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_TIMEOUT_SECONDS
+        value: "6"
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SESSION_SECURE
+        value: "true"
+      - key: DATA_RETENTION_HOURS
+        value: "24"
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: TEAM_NAME
+        value: Vera AI Team
+      - key: TEAM_MEMBERS
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false
+      - key: REQUEST_LIMIT_PER_SECOND
+        value: "10"

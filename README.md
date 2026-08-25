@@ -207,6 +207,10 @@ uvicorn app.main:app --host 127.0.0.1 --port 8080
 
 ## Docker Deployment
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aaradhya177/vera-magicpin)
+
+The Render button creates the Docker web service from `render.yaml`, requests secret values during setup, attaches a 1 GB persistent disk at `/app/data`, and configures `/v1/healthz` as the deployment health check. The Blueprint uses Render's paid Starter plan because persistent disks are not available to free web services.
+
 Start Docker Desktop or another Docker daemon, then run:
 
 ```bash
